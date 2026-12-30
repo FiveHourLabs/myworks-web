@@ -5,8 +5,8 @@
   const lang = () => body.dataset.lang === 'en' ? 'en' : 'zh';
   const text = (zh, en) => lang() === 'en' ? en : zh;
   const installPrompt = () => text(
-    '请安装 MyWorks Skill。\n来源：https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\n请使用当前 Agent 支持的安全安装方式，不要要求我使用 Node.js、npm 或 npx。如果没有内置安装器，请阅读 README 后使用对应的无 npx 安装脚本。安装前告诉我将修改的本机路径，等待确认。安装完成后告诉我如何调用 MyWorks。',
-    'Please install the MyWorks Skill.\nSource: https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\nUse the safest installation method supported by this Agent. Do not require Node.js, npm, or npx. If no built-in installer is available, read the README and use the platform installer that does not require npx. Tell me which local path will change and wait for confirmation before installing. Then tell me how to invoke MyWorks.'
+    '请安装 MyWorks Skill。\n来源：https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\n如果你是 Codex，请使用内置的 $skill-installer。如果你是 Claude Code，请使用当前客户端可用的安装方式，或阅读 README 后使用无 npx 安装脚本。不要要求我使用 Node.js、npm 或 npx。安装前告诉我将修改的本机路径，等待确认。安装完成后告诉我如何调用 MyWorks。',
+    'Please install the MyWorks Skill.\nSource: https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\nIf you are Codex, use the built-in $skill-installer. If you are Claude Code, use the client-supported installation method or the no-npx installer in the README. Do not require Node.js, npm, or npx. Tell me which local path will change and wait for confirmation before installing. Then tell me how to invoke MyWorks.'
   );
   const copyText = async (value) => {
     try {
