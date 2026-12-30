@@ -4,6 +4,23 @@
   const isDaytalk = body.classList.contains('product-page--daytalk');
   const lang = () => body.dataset.lang === 'en' ? 'en' : 'zh';
   const text = (zh, en) => lang() === 'en' ? en : zh;
+  const previewImages = [...document.querySelectorAll('[data-preview-image]')];
+  const installStatus = document.querySelector('#install-status');
+  const syncPreviewImage = () => {
+    previewImages.forEach((image) => {
+      image.src = lang() === 'en' ? 'assets/myworks-preview-en.png' : 'assets/myworks-preview-zh.png';
+      image.alt = lang() === 'en' ? 'MyWorks weekly review workspace' : 'MyWorks 周回顾工作台';
+    });
+  };
+  const syncStatus = () => {
+    if (!installStatus?.dataset.state) return;
+    installStatus.textContent = installStatus.dataset.state === 'copied'
+      ? text('安装提示词已复制，请粘贴到你的 Agent 对话中。', 'Install prompt copied. Paste it into your Agent chat.').trim()
+      : text('自动复制失败，请打开安装说明。', 'Copy failed. Open the installation guide instead.').trim();
+  };
+  const syncLanguageDependentUi = () => { syncPreviewImage(); syncStatus(); };
+  syncLanguageDependentUi();
+  new MutationObserver(syncLanguageDependentUi).observe(body, { attributes: true, attributeFilter: ['data-lang'] });
   const installPrompt = () => text(
     '请在当前 Agent 工具中安装 MyWorks Skill。\n来源：https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\n请先识别当前工具支持的原生扩展方式。若支持 Agent Skills、SkillHub、插件或扩展，优先使用原生入口。若支持 SKILL.md 目录，安装 skills/myworks；若只能导入 ZIP，就下载仓库 ZIP 后导入该目录。不要假设当前工具是 Codex 或 Claude Code，也不要要求我使用 Node.js、npm 或 npx。如果当前工具不支持这些方式，请阅读 README，选择对应的无 npx 平台安装脚本或说明，并明确告诉我兼容性边界。安装前告诉我将修改的本机路径、文件和工具配置，等待确认。安装完成后告诉我如何在当前工具中调用 MyWorks。',
     'Please install the MyWorks Skill in the current Agent tool.\nSource: https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\nFirst identify the native extension method supported by this tool. If it supports Agent Skills, SkillHub, plugins, or extensions, use the native entry point. If it supports a SKILL.md directory, install skills/myworks. If it only imports ZIP files, download the repository ZIP and import that folder. Do not assume this is Codex or Claude Code, and do not require Node.js, npm, or npx. If none of these methods are supported, read the README, choose the platform installer that does not require npx, and state the compatibility limits. Tell me which local paths, files, and tool configuration will change, then wait for confirmation. After installation, tell me how to invoke MyWorks in this tool.'
@@ -30,14 +47,12 @@
   const openers = [...document.querySelectorAll('.screen')];
   const dialog = document.querySelector('.image-view');
   const installLink = document.querySelector('[data-install-skill]');
-  const installStatus = document.querySelector('#install-status');
   installLink?.addEventListener('click', async (event) => {
     event.preventDefault();
     const copied = await copyText(installPrompt());
     if (installStatus) {
-      installStatus.textContent = copied
-        ? text('安装提示词已复制，请粘贴到你的 Agent 对话中。', 'Install prompt copied. Paste it into your Agent chat.').trim()
-        : text('自动复制失败，请打开安装说明。', 'Copy failed. Open the installation guide instead.').trim();
+      installStatus.dataset.state = copied ? 'copied' : 'failed';
+      syncStatus();
     }
     if (!copied) window.location.href = installLink.href;
   });

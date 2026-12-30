@@ -4,48 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Capture daily AI work once, then turn it into weekly reviews, career evidence, and reusable personal assets.">
-  <title>MyWorks · FiveHourLabs</title>
+  <title>MyWorks · Personal work, kept useful</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="product.css">
 </head>
 <body data-lang="en" class="product-page product-page--myworks">
-<header><div class="wrap bar"><a class="brand" href="index.html"><span class="mark">FHL</span><span>FiveHourLabs</span></a><div class="spacer"></div><nav class="nav"><a href="index.html#products"><span class="lang-zh">产品</span><span class="lang-en">Products</span></a><a href="index.html#principles"><span class="lang-zh">原则</span><span class="lang-en">Principles</span></a></nav><div class="language"><button data-set-lang="zh-CN" aria-pressed="false">中</button><button data-set-lang="en" aria-pressed="true">EN</button></div><a class="button primary" href="/workspace/"><span class="lang-zh">打开 MyWorks Web</span><span class="lang-en">Open MyWorks Web</span></a></div></header>
+<header><div class="wrap bar"><a class="brand brand--myworks" href="index.html" aria-label="MyWorks home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 28"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg></span><span class="brand-lockup"><strong>MyWorks</strong><small><span class="lang-zh">FiveHourLabs 实验室</span><span class="lang-en">by FiveHourLabs</span></small></span></a><div class="spacer"></div><nav class="nav" aria-label="MyWorks"><a href="#flow"><span class="lang-zh">怎么工作</span><span class="lang-en">How it works</span></a><a href="#try"><span class="lang-zh">看一个例子</span><span class="lang-en">See an example</span></a></nav><div class="language"><button data-set-lang="zh-CN" aria-pressed="false">中</button><button data-set-lang="en" aria-pressed="true">EN</button></div><a class="button primary" href="/workspace/"><span class="lang-zh">打开工作台</span><span class="lang-en">Open workspace</span></a></div></header>
 <main>
   <section class="wrap invitation">
     <div class="pitch">
-      <div class="product-name"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg>MyWorks</div>
+      <div class="product-name"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg><span class="lang-zh">个人工作积累</span><span class="lang-en">PERSONAL WORK MEMORY</span></div>
       <h1><span class="lang-zh">让 AI 工作，<br><em>留下更多价值。</em></span><span class="lang-en">Make your AI work<br><em>count twice.</em></span></h1>
       <a class="button primary launch" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装" data-install-skill><span class="lang-zh">免费安装 MyWorks Skill</span><span class="lang-en">Install MyWorks Skill for free</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
       <p class="install-status" id="install-status" role="status" aria-live="polite"></p>
       <p class="install-note"><span class="lang-zh">无需 Node 或 npx，使用当前 Agent 的原生安装器或平台安装器。</span><span class="lang-en">No Node or npx required. Use your Agent's native or platform installer.</span></p>
       <p class="hero-note"><span class="lang-zh">每天记录一次，让好的工作沉淀为周报、职业证据和可复用 Skill。</span><span class="lang-en">Capture daily work once. Turn the best work into weekly reviews, career evidence, and reusable Skills.</span></p>
-      <p>Codex &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; <span class="lang-zh">本地笔记</span><span class="lang-en">Local notes</span></p><p><a href="/workspace/" class="text-link"><span class="lang-zh">进入本机 Web 工作台 →</span><span class="lang-en">Open the Web workspace →</span></a></p>
+      <p><span class="lang-zh">Agent 工具</span><span class="lang-en">Agent tools</span> &nbsp;·&nbsp; <span class="lang-zh">本地笔记</span><span class="lang-en">Local notes</span></p><p><a href="/workspace/" class="text-link"><span class="lang-zh">进入本机 Web 工作台 →</span><span class="lang-en">Open the Web workspace →</span></a></p>
     </div>
     <button class="screen" type="button" aria-haspopup="dialog">
-      <span class="screen-inner"><img src="assets/myworks-preview.png" alt="" fetchpriority="high"></span>
+      <span class="screen-inner"><img data-preview-image src="assets/myworks-preview-en.png" alt="" fetchpriority="high"></span>
       <span class="enlarge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span class="sr"><span class="lang-zh">放大 MyWorks 周回顾截图</span><span class="lang-en">Enlarge the MyWorks weekly review</span></span></span>
     </button>
   </section>
   <dialog class="image-view">
     <form method="dialog"><button autofocus><span class="lang-zh">关闭</span><span class="lang-en">Close</span> ×</button></form>
-    <img src="assets/myworks-preview.png" alt="MyWorks">
+    <img data-preview-image src="assets/myworks-preview-en.png" alt="MyWorks">
   </dialog>
-  <section class="wrap value-grid" aria-label="MyWorks value">
-    <article class="value-card">
-      <span class="value-index">01</span>
-      <h2><span class="lang-zh">周报与复盘</span><span class="lang-en">Weekly review</span></h2>
-      <p><span class="lang-zh">把零散的 AI 工作整理成有判断、有结果、有依据的周报。</span><span class="lang-en">Turn scattered AI work into a grounded weekly review.</span></p>
-    </article>
-    <article class="value-card value-card--career">
-      <span class="value-index">02</span>
-      <h2><span class="lang-zh">职业证据</span><span class="lang-en">Career evidence</span></h2>
-      <p><span class="lang-zh">把验证过的工作打磨成作品集和简历证据，用于求职、晋升和绩效复盘。</span><span class="lang-en">Turn verified work into portfolio and resume evidence for job searches, promotion, and reviews.</span></p>
-    </article>
-    <article class="value-card">
-      <span class="value-index">03</span>
-      <h2><span class="lang-zh">可复用资产</span><span class="lang-en">Reusable assets</span></h2>
-      <p><span class="lang-zh">把方法和 Skill 留下来，下一次继续使用，让个人能力持续复利。</span><span class="lang-en">Keep your methods and Skills ready for the next task.</span></p>
-    </article>
+  <section class="wrap value-section" id="flow" aria-labelledby="flow-title">
+    <div class="value-lead">
+      <p class="eyebrow"><span class="lang-zh">从每天的 AI 工作开始</span><span class="lang-en">FROM DAILY AI WORK</span></p>
+      <h2 id="flow-title"><span class="lang-zh">一次记录，三种长期收益。</span><span class="lang-en">Capture once.<br>Keep three ways to use it.</span></h2>
+      <p><span class="lang-zh">把一段有价值的判断、结果或方法，整理成可以回顾、展示和复用的东西。</span><span class="lang-en">Turn a useful decision, result, or method into something you can review, show, or reuse.</span></p>
+    </div>
+    <div class="value-flow">
+      <div class="value-source">
+        <span class="value-index"><span class="lang-zh">起点</span><span class="lang-en">START</span></span>
+        <h3><span class="lang-zh">一段工作记录</span><span class="lang-en">One work session</span></h3>
+        <p><span class="lang-zh">对话 · 判断 · 结果</span><span class="lang-en">Conversation · decision · result</span></p>
+        <div class="source-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="value-connector" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="value-outputs">
+        <article class="value-card">
+          <span class="value-index">01</span>
+          <div><h3><span class="lang-zh">周报与复盘</span><span class="lang-en">Weekly review</span></h3><p><span class="lang-zh">知道这周真正推进了什么，并保留依据。</span><span class="lang-en">See what moved forward, with evidence.</span></p></div>
+        </article>
+        <article class="value-card value-card--career">
+          <span class="value-index">02</span>
+          <div><h3><span class="lang-zh">职业证据</span><span class="lang-en">Career proof</span></h3><p><span class="lang-zh">把验证过的工作打磨成作品集和简历证据。</span><span class="lang-en">Turn verified work into portfolio and resume evidence.</span></p></div>
+        </article>
+        <article class="value-card value-card--skill">
+          <span class="value-index">03</span>
+          <div><h3><span class="lang-zh">可复用 Skill</span><span class="lang-en">Reusable Skill</span></h3><p><span class="lang-zh">把做事的方法留下，下次直接继续。</span><span class="lang-en">Keep the method ready for the next task.</span></p></div>
+        </article>
+      </div>
+    </div>
   </section>
   <section class="wrap" id="try">
     <div class="sample report">
@@ -69,7 +82,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>MyWorks · FiveHourLabs</span><span><a href="https://github.com/FiveHourLabs/myworks-skill">GitHub</a> · <a href="index.html"><span class="lang-zh">品牌首页</span><span class="lang-en">Brand home</span></a></span></div></footer>
+<footer><div class="wrap"><span>MyWorks <small class="footer-credit"><span class="lang-zh">是 FiveHourLabs 的一个实验</span><span class="lang-en">is a FiveHourLabs experiment</span></small></span><span><a href="https://github.com/FiveHourLabs/myworks-skill">GitHub</a> · <a href="index.html"><span class="lang-zh">回到首页</span><span class="lang-en">Home</span></a></span></div></footer>
 <script src="site.js"></script>
 <script src="product.js"></script>
 </body>
