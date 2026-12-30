@@ -9,15 +9,14 @@
   <link rel="stylesheet" href="product.css">
 </head>
 <body data-lang="en" class="product-page product-page--myworks">
-<header><div class="wrap bar"><div class="brand brand--myworks"><a class="brand-main" href="index.html" aria-label="MyWorks home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 28"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg></span><strong>MyWorks</strong></a><a class="brand-credit" href="https://fivehourlabs.github.io/" target="_blank" rel="noreferrer"><span class="lang-zh">属于 FiveHourLabs</span><span class="lang-en">by FiveHourLabs</span></a></div><div class="spacer"></div><nav class="nav" aria-label="MyWorks"><a href="#outputs"><span class="lang-zh">三种产出</span><span class="lang-en">Three outputs</span></a><a href="#weekly-review"><span class="lang-zh">看一屏示例</span><span class="lang-en">See an example</span></a></nav><div class="language"><button data-set-lang="zh-CN" aria-pressed="false">中</button><button data-set-lang="en" aria-pressed="true">EN</button></div><a class="button primary" href="/workspace/"><span class="lang-zh">打开工作台</span><span class="lang-en">Open workspace</span></a></div></header>
+<header><div class="wrap bar"><div class="brand brand--myworks"><a class="brand-main" href="index.html" aria-label="MyWorks home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 28"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg></span><strong>MyWorks</strong></a><a class="brand-credit" href="https://fivehourlabs.github.io/" target="_blank" rel="noreferrer"><span class="lang-zh">属于 FiveHourLabs</span><span class="lang-en">by FiveHourLabs</span></a></div><div class="spacer"></div><nav class="nav" aria-label="MyWorks"><a href="#outputs"><span class="lang-zh">三种产出</span><span class="lang-en">Three outputs</span></a><a href="#career-proof"><span class="lang-zh">看一屏示例</span><span class="lang-en">See an example</span></a></nav><div class="language"><button data-set-lang="zh-CN" aria-pressed="false">中</button><button data-set-lang="en" aria-pressed="true">EN</button></div><a class="button primary" href="/workspace/"><span class="lang-zh">打开工作台</span><span class="lang-en">Open workspace</span></a></div></header>
 <main>
   <section class="wrap invitation">
     <div class="pitch">
       <div class="product-name"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg><span class="lang-zh">个人工作积累</span><span class="lang-en">PERSONAL WORK MEMORY</span></div>
       <h1><span class="lang-zh">让 AI 工作，<br><em>留下更多价值。</em></span><span class="lang-en">Make your AI work<br><em>count twice.</em></span></h1>
-      <a class="button primary launch" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装" data-install-skill><span class="lang-zh">免费安装 MyWorks Skill</span><span class="lang-en">Install MyWorks Skill for free</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
-      <p class="install-status" id="install-status" role="status" aria-live="polite"></p>
-      <p class="install-note"><span class="lang-zh">无需 Node 或 npx，使用当前 Agent 的原生安装器或平台安装器。</span><span class="lang-en">No Node or npx required. Use your Agent's native or platform installer.</span></p>
+      <a class="button primary launch" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装" data-install-skill><span class="lang-zh">复制安装提示词</span><span class="lang-en">Copy install prompt</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+      <p class="install-note"><span class="lang-zh">点击后会展开完整提示词，可自动复制，也可以手动复制。</span><span class="lang-en">Open the full prompt, then copy it automatically or by hand.</span></p>
       <p class="hero-note"><span class="lang-zh">每天记录一次，让好的工作沉淀为周报、职业证据和可复用 Skill。</span><span class="lang-en">Capture daily work once. Turn the best work into weekly reviews, career evidence, and reusable Skills.</span></p>
       <p><span class="lang-zh">Agent 工具</span><span class="lang-en">Agent tools</span> &nbsp;·&nbsp; <span class="lang-zh">本地笔记</span><span class="lang-en">Local notes</span></p><p><a href="/workspace/" class="text-link"><span class="lang-zh">进入本机 Web 工作台 →</span><span class="lang-en">Open the Web workspace →</span></a></p>
     </div>
@@ -29,6 +28,20 @@
   <dialog class="image-view">
     <form method="dialog"><button autofocus><span class="lang-zh">关闭</span><span class="lang-en">Close</span> ×</button></form>
     <img data-preview-image src="assets/myworks-preview-en.png" alt="MyWorks">
+  </dialog>
+  <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+    <form method="dialog" class="install-dialog-close"><button aria-label="Close"><span class="lang-zh">关闭</span><span class="lang-en">Close</span> ×</button></form>
+    <div class="install-dialog-head">
+      <p class="eyebrow"><span class="lang-zh">安装 MyWorks Skill</span><span class="lang-en">INSTALL MYWORKS SKILL</span></p>
+      <h2 id="install-title"><span class="lang-zh">把这段提示词发给你的 Agent。</span><span class="lang-en">Send this prompt to your Agent.</span></h2>
+      <p><span class="lang-zh">MyWorks 会先识别当前工具支持的安装方式。复制完整提示词，粘贴到 Codex、Claude Code、WorkBuddy、Cursor、Qwen Code、OpenCode 或其他 Agent 对话中。</span><span class="lang-en">MyWorks first checks the installation method supported by your tool. Copy the full prompt and paste it into Codex, Claude Code, WorkBuddy, Cursor, Qwen Code, OpenCode, or another Agent chat.</span></p>
+    </div>
+    <div class="install-steps"><span><b>01</b><span class="lang-zh">复制完整提示词</span><span class="lang-en">Copy the full prompt</span></span><span><b>02</b><span class="lang-zh">粘贴到 Agent 对话</span><span class="lang-en">Paste it into your Agent</span></span><span><b>03</b><span class="lang-zh">确认将修改的路径</span><span class="lang-en">Review the paths it will change</span></span></div>
+    <label class="install-prompt-label" for="install-prompt"><span class="lang-zh">完整安装提示词</span><span class="lang-en">FULL INSTALL PROMPT</span></label>
+    <textarea id="install-prompt" readonly spellcheck="false" aria-label="MyWorks installation prompt"></textarea>
+    <div class="install-actions"><button type="button" class="button primary" id="copy-install-prompt"><span class="lang-zh">复制完整提示词</span><span class="lang-en">Copy full prompt</span></button><button type="button" class="button" id="select-install-prompt"><span class="lang-zh">手动选中</span><span class="lang-en">Select for manual copy</span></button><a class="install-readme" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装" target="_blank" rel="noreferrer"><span class="lang-zh">打开安装说明 ↗</span><span class="lang-en">Open install guide ↗</span></a></div>
+    <p class="install-status" id="install-status" role="status" aria-live="polite"><span class="lang-zh">复制后粘贴到你的 Agent 对话中。</span><span class="lang-en">Copy it, then paste it into your Agent chat.</span></p>
+    <p class="install-manual"><span class="lang-zh">如果自动复制失败，点击“手动选中”后按 ⌘C，Windows 或 Linux 使用 Ctrl+C。</span><span class="lang-en">If automatic copying fails, click “Select for manual copy”, then press ⌘C. Use Ctrl+C on Windows or Linux.</span></p>
   </dialog>
   <section class="wrap value-section" id="outputs" aria-labelledby="flow-title">
     <div class="value-lead">
@@ -45,24 +58,46 @@
       </div>
       <div class="value-connector" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="value-outputs">
-        <a class="value-card" href="#weekly-review">
-          <span class="value-index">01</span>
-          <div><h3><span class="lang-zh">周报与复盘</span><span class="lang-en">Weekly review</span></h3><p><span class="lang-zh">知道这周真正推进了什么，并保留依据。</span><span class="lang-en">See what moved forward, with evidence.</span></p></div>
-        </a>
         <a class="value-card value-card--career" href="#career-proof">
-          <span class="value-index">02</span>
+          <span class="value-index">01</span>
           <div><h3><span class="lang-zh">职业证据</span><span class="lang-en">Career proof</span></h3><p><span class="lang-zh">把验证过的工作打磨成作品集和简历证据。</span><span class="lang-en">Turn verified work into portfolio and resume evidence.</span></p></div>
         </a>
         <a class="value-card value-card--skill" href="#reusable-skill">
-          <span class="value-index">03</span>
+          <span class="value-index">02</span>
           <div><h3><span class="lang-zh">可复用 Skill</span><span class="lang-en">Reusable Skill</span></h3><p><span class="lang-zh">把做事的方法留下，下次直接继续。</span><span class="lang-en">Keep the method ready for the next task.</span></p></div>
+        </a>
+        <a class="value-card" href="#weekly-review">
+          <span class="value-index">03</span>
+          <div><h3><span class="lang-zh">周报与复盘</span><span class="lang-en">Weekly review</span></h3><p><span class="lang-zh">知道这周真正推进了什么，并保留依据。</span><span class="lang-en">See what moved forward, with evidence.</span></p></div>
         </a>
       </div>
     </div>
   </section>
+  <section class="wrap feature-screen feature-screen--career" id="career-proof" aria-labelledby="career-title">
+    <div class="feature-visual proof-visual" aria-label="Career evidence example">
+      <div class="proof-board"><div class="proof-board-head"><span>PORTFOLIO CASE</span><b>VERIFIED</b></div><h3><span class="lang-zh">免注册报名流程</span><span class="lang-en">Registration-free sign-up</span></h3><p><span class="lang-zh">让第一次参加读书会的人也能独立报名。</span><span class="lang-en">Help first-time attendees join without getting stuck.</span></p><div class="proof-facts"><div><small><span class="lang-zh">我的判断</span><span class="lang-en">DECISION</span></small><b><span class="lang-zh">先去掉注册步骤</span><span class="lang-en">Remove registration first</span></b></div><div><small><span class="lang-zh">验证结果</span><span class="lang-en">EVIDENCE</span></small><b><span class="lang-zh">3 人独立完成</span><span class="lang-en">3 people completed it</span></b></div><div><small><span class="lang-zh">下一步</span><span class="lang-en">NEXT</span></small><b><span class="lang-zh">补齐第二轮走查</span><span class="lang-en">Finish the second walkthrough</span></b></div></div><div class="proof-board-foot"><span>MyWorks / 12.23</span><span><span class="lang-zh">可打磨为作品</span><span class="lang-en">Ready to shape</span> ↗</span></div></div>
+    </div>
+    <div class="feature-copy">
+      <p class="eyebrow">01 / <span class="lang-zh">职业证据</span><span class="lang-en">CAREER PROOF</span></p>
+      <h2 id="career-title"><span class="lang-zh">把“我做过”，变成别人看得懂。</span><span class="lang-en">Turn “I did the work” into proof people can understand.</span></h2>
+      <p><span class="lang-zh">作品集和简历不缺结果，常常缺的是你怎么判断、怎么验证、以及结果为什么值得相信。MyWorks 先保留依据，再让你选择哪些内容值得打磨成公开作品。</span><span class="lang-en">A portfolio is stronger when it shows how you decided, verified, and learned. MyWorks keeps the evidence first, then lets you shape only the work worth showing.</span></p>
+      <ul class="feature-list"><li><span class="lang-zh">从真实记录中挑选案例</span><span class="lang-en">Choose a case from real work</span></li><li><span class="lang-zh">把判断、证据和结果放在一起</span><span class="lang-en">Keep decision, evidence, and result together</span></li><li><span class="lang-zh">再决定公开、继续打磨或保留私密</span><span class="lang-en">Choose whether to publish, refine, or keep it private</span></li></ul>
+      <a class="text-link" href="/workspace/"><span class="lang-zh">进入工作台整理作品 →</span><span class="lang-en">Shape a case in the workspace →</span></a>
+    </div>
+  </section>
+  <section class="wrap feature-screen feature-screen--skill" id="reusable-skill" aria-labelledby="skill-title">
+    <div class="feature-copy">
+      <p class="eyebrow">02 / <span class="lang-zh">可复用 Skill</span><span class="lang-en">REUSABLE SKILL</span></p>
+      <h2 id="skill-title"><span class="lang-zh">下一次，不必从零开始。</span><span class="lang-en">The next task should not start from zero.</span></h2>
+      <p><span class="lang-zh">当一种做法被验证过，它就不该只留在某次对话里。把步骤、边界和结果整理成 Skill，下一次带着自己的上下文继续。</span><span class="lang-en">When a method has been tested, it should not disappear inside one chat. Keep its steps, boundaries, and result as a Skill for the next task.</span></p>
+      <ul class="feature-list"><li><span class="lang-zh">记录触发条件和适用边界</span><span class="lang-en">Record triggers and boundaries</span></li><li><span class="lang-zh">把已经验证的步骤留下</span><span class="lang-en">Keep the steps that have worked</span></li><li><span class="lang-zh">从当前 Agent 工具继续调用</span><span class="lang-en">Invoke it from your Agent tool</span></li></ul>
+      <a class="button primary" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装" data-install-skill><span class="lang-zh">复制安装提示词</span><span class="lang-en">Copy install prompt</span> ↗</a>
+    </div>
+    <div class="feature-visual skill-visual" aria-label="Reusable Skill example"><div class="skill-board"><div class="skill-board-head"><span>SKILL / MYWORKS</span><span class="skill-status"><i></i> READY</span></div><div class="skill-row"><small>TRIGGER</small><b><span class="lang-zh">当一段工作值得留下</span><span class="lang-en">When a work session is worth keeping</span></b></div><div class="skill-row"><small>KEEP</small><b><span class="lang-zh">判断 · 依据 · 结果 · 待验证</span><span class="lang-en">Decision · evidence · result · open question</span></b></div><div class="skill-row"><small>OUTPUT</small><b><span class="lang-zh">周报 / 作品 / 下一次调用</span><span class="lang-en">Weekly review / portfolio / next call</span></b></div><div class="skill-next"><span>↗</span><span class="lang-zh">下次从自己的上下文开始</span><span class="lang-en">Start next time with your own context</span></div></div></div>
+  </section>
   <section class="wrap feature-screen feature-screen--review" id="weekly-review" aria-labelledby="weekly-title">
     <div class="feature-copy">
-      <p class="eyebrow">01 / <span class="lang-zh">周报与复盘</span><span class="lang-en">WEEKLY REVIEW</span></p>
+      <p class="eyebrow">03 / <span class="lang-zh">周报与复盘</span><span class="lang-en">WEEKLY REVIEW</span></p>
       <h2 id="weekly-title"><span class="lang-zh">周报不该靠回忆。</span><span class="lang-en">Your weekly review should not depend on memory.</span></h2>
       <p><span class="lang-zh">每天留下一条有依据的记录，周末只需要确认哪些事情真的推进了。周报写的是判断和结果，不是把聊天记录重新抄一遍。</span><span class="lang-en">Leave one grounded record each day. At the end of the week, confirm what actually moved forward. The update keeps decisions and results, instead of replaying a chat log.</span></p>
       <ul class="feature-list"><li><span class="lang-zh">按时间看见工作怎么推进</span><span class="lang-en">See work move across the week</span></li><li><span class="lang-zh">把待核实和已验证分开</span><span class="lang-en">Separate open questions from verified work</span></li><li><span class="lang-zh">确认后直接复制成周报</span><span class="lang-en">Confirm it and copy the update</span></li></ul>
@@ -76,28 +111,6 @@
         <div class="mini-draft"><span class="mini-label"><span class="lang-zh">我的周报</span><span class="lang-en">MY WEEKLY UPDATE</span></span><p><span class="lang-zh">我保留了免注册入口。三位志愿者均独立完成报名，第二轮走查已记录。</span><span class="lang-en">I kept registration-free sign-up. Three volunteers completed it independently in the second walkthrough.</span></p><button><span class="lang-zh">确认加入周报</span><span class="lang-en">Confirm for update</span></button></div>
       </div>
     </div>
-  </section>
-  <section class="wrap feature-screen feature-screen--career" id="career-proof" aria-labelledby="career-title">
-    <div class="feature-visual proof-visual" aria-label="Career evidence example">
-      <div class="proof-board"><div class="proof-board-head"><span>PORTFOLIO CASE</span><b>VERIFIED</b></div><h3><span class="lang-zh">免注册报名流程</span><span class="lang-en">Registration-free sign-up</span></h3><p><span class="lang-zh">让第一次参加读书会的人也能独立报名。</span><span class="lang-en">Help first-time attendees join without getting stuck.</span></p><div class="proof-facts"><div><small><span class="lang-zh">我的判断</span><span class="lang-en">DECISION</span></small><b><span class="lang-zh">先去掉注册步骤</span><span class="lang-en">Remove registration first</span></b></div><div><small><span class="lang-zh">验证结果</span><span class="lang-en">EVIDENCE</span></small><b><span class="lang-zh">3 人独立完成</span><span class="lang-en">3 people completed it</span></b></div><div><small><span class="lang-zh">下一步</span><span class="lang-en">NEXT</span></small><b><span class="lang-zh">补齐第二轮走查</span><span class="lang-en">Finish the second walkthrough</span></b></div></div><div class="proof-board-foot"><span>MyWorks / 12.23</span><span><span class="lang-zh">可打磨为作品</span><span class="lang-en">Ready to shape</span> ↗</span></div></div>
-    </div>
-    <div class="feature-copy">
-      <p class="eyebrow">02 / <span class="lang-zh">职业证据</span><span class="lang-en">CAREER PROOF</span></p>
-      <h2 id="career-title"><span class="lang-zh">把“我做过”，变成别人看得懂。</span><span class="lang-en">Turn “I did the work” into proof people can understand.</span></h2>
-      <p><span class="lang-zh">作品集和简历不缺结果，常常缺的是你怎么判断、怎么验证、以及结果为什么值得相信。MyWorks 先保留依据，再让你选择哪些内容值得打磨成公开作品。</span><span class="lang-en">A portfolio is stronger when it shows how you decided, verified, and learned. MyWorks keeps the evidence first, then lets you shape only the work worth showing.</span></p>
-      <ul class="feature-list"><li><span class="lang-zh">从真实记录中挑选案例</span><span class="lang-en">Choose a case from real work</span></li><li><span class="lang-zh">把判断、证据和结果放在一起</span><span class="lang-en">Keep decision, evidence, and result together</span></li><li><span class="lang-zh">再决定公开、继续打磨或保留私密</span><span class="lang-en">Choose whether to publish, refine, or keep it private</span></li></ul>
-      <a class="text-link" href="/workspace/"><span class="lang-zh">进入工作台整理作品 →</span><span class="lang-en">Shape a case in the workspace →</span></a>
-    </div>
-  </section>
-  <section class="wrap feature-screen feature-screen--skill" id="reusable-skill" aria-labelledby="skill-title">
-    <div class="feature-copy">
-      <p class="eyebrow">03 / <span class="lang-zh">可复用 Skill</span><span class="lang-en">REUSABLE SKILL</span></p>
-      <h2 id="skill-title"><span class="lang-zh">下一次，不必从零开始。</span><span class="lang-en">The next task should not start from zero.</span></h2>
-      <p><span class="lang-zh">当一种做法被验证过，它就不该只留在某次对话里。把步骤、边界和结果整理成 Skill，下一次带着自己的上下文继续。</span><span class="lang-en">When a method has been tested, it should not disappear inside one chat. Keep its steps, boundaries, and result as a Skill for the next task.</span></p>
-      <ul class="feature-list"><li><span class="lang-zh">记录触发条件和适用边界</span><span class="lang-en">Record triggers and boundaries</span></li><li><span class="lang-zh">把已经验证的步骤留下</span><span class="lang-en">Keep the steps that have worked</span></li><li><span class="lang-zh">从当前 Agent 工具继续调用</span><span class="lang-en">Invoke it from your Agent tool</span></li></ul>
-      <a class="button primary" href="https://github.com/FiveHourLabs/myworks-skill#无需-node-或-npx-的安装"><span class="lang-zh">免费安装 MyWorks Skill</span><span class="lang-en">Install MyWorks Skill for free</span> ↗</a>
-    </div>
-    <div class="feature-visual skill-visual" aria-label="Reusable Skill example"><div class="skill-board"><div class="skill-board-head"><span>SKILL / MYWORKS</span><span class="skill-status"><i></i> READY</span></div><div class="skill-row"><small>TRIGGER</small><b><span class="lang-zh">当一段工作值得留下</span><span class="lang-en">When a work session is worth keeping</span></b></div><div class="skill-row"><small>KEEP</small><b><span class="lang-zh">判断 · 依据 · 结果 · 待验证</span><span class="lang-en">Decision · evidence · result · open question</span></b></div><div class="skill-row"><small>OUTPUT</small><b><span class="lang-zh">周报 / 作品 / 下一次调用</span><span class="lang-en">Weekly review / portfolio / next call</span></b></div><div class="skill-next"><span>↗</span><span class="lang-zh">下次从自己的上下文开始</span><span class="lang-en">Start next time with your own context</span></div></div></div>
   </section>
 </main>
 <footer><div class="wrap"><span>MyWorks <small class="footer-credit"><span class="lang-zh">属于 <a href="https://fivehourlabs.github.io/" target="_blank" rel="noreferrer">FiveHourLabs</a></span><span class="lang-en">by <a href="https://fivehourlabs.github.io/" target="_blank" rel="noreferrer">FiveHourLabs</a></span></small></span><span><a href="https://github.com/FiveHourLabs/myworks-skill">GitHub</a> · <a href="index.html"><span class="lang-zh">回到首页</span><span class="lang-en">Home</span></a></span></div></footer>

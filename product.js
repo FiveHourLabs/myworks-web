@@ -14,9 +14,14 @@
   };
   const syncStatus = () => {
     if (!installStatus?.dataset.state) return;
-    installStatus.textContent = installStatus.dataset.state === 'copied'
-      ? text('安装提示词已复制，请粘贴到你的 Agent 对话中。', 'Install prompt copied. Paste it into your Agent chat.').trim()
-      : text('自动复制失败，请打开安装说明。', 'Copy failed. Open the installation guide instead.').trim();
+    const state = installStatus.dataset.state;
+    installStatus.textContent = state === 'copied'
+      ? text('完整提示词已复制，请粘贴到你的 Agent 对话中。', 'Full prompt copied. Paste it into your Agent chat.').trim()
+      : state === 'ready'
+        ? text('完整提示词已展开。你可以点击复制，也可以手动选中后复制。', 'The full prompt is ready. Copy it with the button or select it manually.').trim()
+      : state === 'manual'
+        ? text('已选中完整提示词，请按 ⌘C 复制。Windows 或 Linux 使用 Ctrl+C。', 'The full prompt is selected. Press ⌘C to copy. Use Ctrl+C on Windows or Linux.').trim()
+        : text('自动复制失败，下面的完整提示词已选中，请手动复制。', 'Automatic copy failed. The full prompt is selected below for manual copying.').trim();
   };
   const syncLanguageDependentUi = () => { syncPreviewImage(); syncStatus(); };
   syncLanguageDependentUi();
@@ -46,16 +51,57 @@
   };
   const openers = [...document.querySelectorAll('.screen')];
   const dialog = document.querySelector('.image-view');
-  const installLink = document.querySelector('[data-install-skill]');
-  installLink?.addEventListener('click', async (event) => {
-    event.preventDefault();
+  const installLinks = [...document.querySelectorAll('[data-install-skill]')];
+  const installDialog = document.querySelector('#install-dialog');
+  const installPromptField = document.querySelector('#install-prompt');
+  const copyInstallButton = document.querySelector('#copy-install-prompt');
+  const selectInstallButton = document.querySelector('#select-install-prompt');
+  const selectPrompt = () => {
+    if (!installPromptField) return;
+    installPromptField.focus();
+    installPromptField.select();
+    installPromptField.setSelectionRange(0, installPromptField.value.length);
+  };
+  const syncInstallPrompt = () => {
+    if (installPromptField) installPromptField.value = installPrompt();
+  };
+  const openInstallDialog = async (fallbackHref) => {
+    syncInstallPrompt();
+    if (installDialog?.showModal) installDialog.showModal();
+    else installDialog?.setAttribute('open', '');
+    if (installStatus) {
+      installStatus.dataset.state = 'ready';
+      syncStatus();
+    }
     const copied = await copyText(installPrompt());
     if (installStatus) {
       installStatus.dataset.state = copied ? 'copied' : 'failed';
       syncStatus();
     }
-    if (!copied) window.location.href = installLink.href;
+    if (!copied) selectPrompt();
+    if (!installDialog && !copied && fallbackHref) window.location.href = fallbackHref;
+  };
+  installLinks.forEach((installLink) => installLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    openInstallDialog(installLink.href);
+  }));
+  copyInstallButton?.addEventListener('click', async () => {
+    syncInstallPrompt();
+    const copied = await copyText(installPromptField?.value || installPrompt());
+    if (installStatus) {
+      installStatus.dataset.state = copied ? 'copied' : 'failed';
+      syncStatus();
+    }
+    if (!copied) selectPrompt();
   });
+  selectInstallButton?.addEventListener('click', () => {
+    selectPrompt();
+    if (installStatus) {
+      installStatus.dataset.state = 'manual';
+      installStatus.textContent = text('已选中完整提示词，请按 ⌘C 复制。Windows 或 Linux 使用 Ctrl+C。', 'The full prompt is selected. Press ⌘C to copy. Use Ctrl+C on Windows or Linux.').trim();
+    }
+  });
+  new MutationObserver(syncInstallPrompt).observe(body, { attributes: true, attributeFilter: ['data-lang'] });
   openers.forEach((button) => button.addEventListener('click', () => {
     if (dialog?.showModal) dialog.showModal();
     else dialog?.setAttribute('open', '');
