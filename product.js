@@ -5,8 +5,8 @@
   const lang = () => body.dataset.lang === 'en' ? 'en' : 'zh';
   const text = (zh, en) => lang() === 'en' ? en : zh;
   const installPrompt = () => text(
-    '请安装 MyWorks Skill。\n来源：https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\n如果你是 Codex，请使用内置的 $skill-installer。如果你是 Claude Code，请使用当前客户端可用的安装方式，或阅读 README 后使用无 npx 安装脚本。不要要求我使用 Node.js、npm 或 npx。安装前告诉我将修改的本机路径，等待确认。安装完成后告诉我如何调用 MyWorks。',
-    'Please install the MyWorks Skill.\nSource: https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\nIf you are Codex, use the built-in $skill-installer. If you are Claude Code, use the client-supported installation method or the no-npx installer in the README. Do not require Node.js, npm, or npx. Tell me which local path will change and wait for confirmation before installing. Then tell me how to invoke MyWorks.'
+    '请在当前 Agent 工具中安装 MyWorks Skill。\n来源：https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\n请先识别当前工具支持的原生扩展方式，优先使用它支持的 Skill、插件、规则文件、命令或 MCP 安装入口。不要假设当前工具是 Codex 或 Claude Code，也不要要求我使用 Node.js、npm 或 npx。如果当前工具不支持原生 Skill，请阅读 README，选择对应的无 npx 平台安装脚本或说明，并明确告诉我兼容性边界。安装前告诉我将修改的本机路径、文件和工具配置，等待确认。安装完成后告诉我如何在当前工具中调用 MyWorks。',
+    'Please install the MyWorks Skill in the current Agent tool.\nSource: https://github.com/FiveHourLabs/myworks-skill/tree/main/skills/myworks\nFirst identify the native extension method supported by this tool, such as Skills, plugins, rules files, commands, or MCP. Do not assume this is Codex or Claude Code, and do not require Node.js, npm, or npx. If the tool does not support native Skills, read the README, choose the platform installer that does not require npx, and state the compatibility limits. Tell me which local paths, files, and tool configuration will change, then wait for confirmation. After installation, tell me how to invoke MyWorks in this tool.'
   );
   const copyText = async (value) => {
     try {
@@ -36,7 +36,7 @@
     const copied = await copyText(installPrompt());
     if (installStatus) {
       installStatus.textContent = copied
-        ? text('安装提示词已复制，请粘贴到 Codex 或 Claude Code 对话中。', 'Install prompt copied. Paste it into your Codex or Claude Code chat.').trim()
+        ? text('安装提示词已复制，请粘贴到你的 Agent 对话中。', 'Install prompt copied. Paste it into your Agent chat.').trim()
         : text('自动复制失败，请打开安装说明。', 'Copy failed. Open the installation guide instead.').trim();
     }
     if (!copied) window.location.href = installLink.href;
