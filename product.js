@@ -64,7 +64,7 @@
     if (event.target === dialog) dialog.close();
   });
 
-  if (isMyWorks) {
+  if (isMyWorks && document.querySelector('.topics')) {
     const topics = [
       { zh: '简化报名', en: 'Sign-up', quoteZh: '用户卡在验证码，我决定先去掉注册步骤。', quoteEn: 'Users got stuck at verification, so I decided to remove registration first.', draftZh: '为了让第一次来读书会的老人也能报名，我保留了免注册入口。三位志愿者均独立完成报名，第二轮走查已记录。', draftEn: 'I kept registration-free sign-up so first-time attendees could join. Three volunteers completed it independently in the second walkthrough.' },
       { zh: '改写提纲', en: 'Discussion', quoteZh: '把八道讨论题缩成三道，让参与者先讲自己的经历。', quoteEn: 'I cut eight discussion questions to three so people could start with their own stories.', draftZh: '我把书摘移到附录，让参与者先讲一个亲身经历。新版主持提纲已经完成，现场反馈待收齐。', draftEn: 'I moved the excerpts to an appendix so people can start with a personal story. The new host guide is ready, and live feedback is open.' },
