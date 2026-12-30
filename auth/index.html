@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyWorks · 注册或登录</title>
+<style>
+:root{--ink:#172f31;--accent:#0b6652;--soft:#607371;--rule:#dce4e0;--wash:#edf5ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}.wrap{width:min(540px,92%);margin:auto}.top{padding:30px 0}.brand{color:var(--ink);font-size:22px;font-weight:750;text-decoration:none}.credit{font-size:12px;color:var(--soft);margin-left:10px}.card{margin:12vh auto 0;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:34px;box-shadow:0 8px 24px #1739320a}h1{font-size:32px;line-height:1.2;letter-spacing:-1px;margin:0 0 12px}p{margin:8px 0;color:var(--soft)}label{display:block;margin:26px 0 8px;font-weight:650}input{width:100%;padding:13px 14px;border:1px solid #c9d8d1;border-radius:10px;font:inherit}button{margin-top:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.status{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--wash);color:#28594d;min-height:24px}.status.error{background:#fff0ee;color:#9b3e32}.back{display:inline-block;margin-top:20px;color:var(--accent);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="brand" href="/">MyWorks</a><span class="credit">by FiveHourLabs</span></div>
+  <section class="card">
+    <p>MYWORKS ACCOUNT</p>
+    <h1>注册或登录工作区</h1>
+    <p>输入邮箱，我们会发送一次性登录链接。登录后可以连接 Agent，并把经过确认的工作记录保存到你的工作区。</p>
+    <form id="auth-form">
+      <label for="email">邮箱地址</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <button id="submit" type="submit">发送登录链接</button>
+    </form>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <a class="back" href="/">返回 MyWorks 首页</a>
+  </section>
+</main>
+<script>
+const form=document.querySelector('#auth-form'),email=document.querySelector('#email'),button=document.querySelector('#submit'),status=document.querySelector('#status')
+function say(text,error=false){status.textContent=text;status.classList.toggle('error',error)}
+let config=null
+fetch('/api/config').then(r=>r.json()).then(data=>{config=data;if(!data.supabase)say('后端尚未配置 Supabase，请先完成部署设置。',true)}).catch(()=>say('无法读取后端配置。',true))
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(!config?.supabase)return say('后端尚未配置 Supabase。',true)
+ button.disabled=true;say('正在发送，请稍候…')
+ try{
+  const response=await fetch(config.supabase.url.replace(/\/$/,'')+'/auth/v1/otp',{method:'POST',headers:{apikey:config.supabase.anonKey,'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),create_user:true,options:{emailRedirectTo:config.redirectTo}})})
+  if(!response.ok){const data=await response.json().catch(()=>({}));throw Error(data.msg||data.message||'邮件发送失败')}
+  say('登录链接已发送。请检查邮箱，并在同一浏览器中打开链接。')
+ }catch(error){say(error.message||'发送失败，请稍后重试。',true)}finally{button.disabled=false}
+})
+</script>
+</body>
+</html>
