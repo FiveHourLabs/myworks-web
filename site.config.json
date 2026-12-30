@@ -1,0 +1,10 @@
+{
+  "defaultLocale": "en",
+  "supportedLocales": ["en", "zh-CN"],
+  "localeLabels": {
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "workspacePath": "/workspace/",
+  "skillUrl": "https://github.com/FiveHourLabs/myworks-skill"
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Purple moonlit studio window with a passing train">
+  <defs>
+    <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#120f2f"/><stop offset=".55" stop-color="#30205d"/><stop offset="1" stop-color="#704b9a"/></linearGradient>
+    <linearGradient id="rail-night" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#36245b"/><stop offset=".45" stop-color="#7550a3"/><stop offset="1" stop-color="#2a214c"/></linearGradient>
+    <linearGradient id="train-night" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9c8ff"/><stop offset=".32" stop-color="#bd8fe2"/><stop offset="1" stop-color="#5a3a83"/></linearGradient>
+    <radialGradient id="moon-night"><stop stop-color="#f7e8ff" stop-opacity=".95"/><stop offset=".34" stop-color="#d9b8ff" stop-opacity=".65"/><stop offset="1" stop-color="#c49cf4" stop-opacity="0"/></radialGradient>
+    <filter id="blur-night"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="glow-night"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="stars-night" width="140" height="100" patternUnits="userSpaceOnUse"><circle cx="15" cy="20" r="1.3" fill="#fff2ff" opacity=".7"/><circle cx="78" cy="49" r="1" fill="#e7d4ff" opacity=".5"/><circle cx="122" cy="11" r="1.4" fill="#fff2ff" opacity=".8"/><circle cx="46" cy="87" r=".9" fill="#e7d4ff" opacity=".6"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky-night)"/>
+  <rect width="800" height="290" fill="url(#stars-night)" opacity=".72"/>
+  <circle cx="602" cy="118" r="115" fill="url(#moon-night)" filter="url(#blur-night)"/>
+  <circle cx="602" cy="118" r="43" fill="#f8e8ff" opacity=".9"/>
+  <circle cx="588" cy="106" r="8" fill="#dfc9f1" opacity=".54"/><circle cx="618" cy="136" r="12" fill="#dfc9f1" opacity=".42"/>
+  <path d="M0 272c112-18 196-18 284 0 89 18 171 15 246-1 89-19 167-17 270 4v102H0z" fill="#18183d" opacity=".9"/>
+  <g fill="#24204c" opacity=".92"><path d="M36 278h12v-39h13v39h14v-74h14v74h14v-31h13v31h18v-91h16v91h18v-46h13v46h16v-67h14v67h18v-29h13v29z"/><path d="M510 278h16v-61h13v61h15v-38h12v38h16v-91h17v91h17v-48h14v48h18v-70h14v70h21v-33h11v33h18v-79h13v79h21v-49h12v49h21v-29h11v29z"/></g>
+  <path d="M0 350h800v150H0z" fill="#181435"/>
+  <path d="M0 371h800v6H0z" fill="#b890df" opacity=".45"/><path d="M0 410h800v5H0z" fill="#9f70ca" opacity=".5"/>
+  <g transform="translate(-60 315)">
+    <path d="M0 0h620c30 0 52 15 64 40l27 56H0z" fill="url(#train-night)"/>
+    <path d="M0 0h620c30 0 52 15 64 40l27 56H0z" fill="none" stroke="#f4ddff" stroke-opacity=".46" stroke-width="3"/>
+    <path d="M42 22h109v63H42zm138 0h109v63H180zm138 0h109v63H318zm138 0h109v63H456z" fill="#2b2152" stroke="#ead1ff" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M52 31h89v44H52zm138 0h89v44h-89zm138 0h89v44h-89zm138 0h89v44h-89z" fill="#f4cb9d" opacity=".76"/>
+    <path d="M0 102h710" stroke="#f2ccff" stroke-width="5" opacity=".42"/>
+    <circle cx="74" cy="117" r="9" fill="#1a1537"/><circle cx="604" cy="117" r="9" fill="#1a1537"/>
+    <path d="M26 133h120m390 0h120" stroke="#b68ce0" stroke-width="5" opacity=".55"/>
+  </g>
+  <g opacity=".72"><path d="M50 414h170" stroke="#c3a0e4" stroke-width="2"/><path d="M286 451h245" stroke="#8660b2" stroke-width="2"/><path d="M596 426h156" stroke="#c3a0e4" stroke-width="2"/></g>
+  <rect x="0" y="0" width="18" height="500" fill="#111229" opacity=".92"/><rect x="782" y="0" width="18" height="500" fill="#111229" opacity=".92"/>
+  <rect x="18" y="15" width="764" height="8" rx="4" fill="#d9c3f4" opacity=".38"/>
+  <rect x="18" y="318" width="764" height="7" fill="#120f2c" opacity=".8"/>
+  <g transform="translate(95 363)">
+    <path d="M0 0h260l18 15H-18z" fill="#4d386b"/><path d="M18 15h9v96h-9zm226 0h9v96h-9z" fill="#2f244d"/>
+    <path d="M74 3h88v54H74z" fill="#12142d"/><path d="M80 9h76v42H80z" fill="#5c4b91" opacity=".8"/><path d="M113 61h26l12 8h-50z" fill="#231a40"/>
+    <path d="M208 0c-7-22-25-30-27-47 20 8 32 23 34 39 9-14 21-19 32-13-3 17-17 25-39 21z" fill="#49386e"/><path d="M211 0h14v44h-14z" fill="#302347"/>
+    <path d="M43 2h21v20H43z" fill="#e3b1ff"/><path d="M46 22h15v13H46z" fill="#f2d8ff"/>
+  </g>
+  <path d="M18 466h764v34H18z" fill="#0e1028" opacity=".84"/><path d="M18 466h764" stroke="#d2a8f4" stroke-opacity=".3" stroke-width="2"/>
+</svg>

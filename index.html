@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从 AI 对话里找回自己的决定，写出一份有依据的周报。">
+  <title>MyWorks · FiveHourLabs</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="product.css">
+</head>
+<body data-lang="en" class="product-page product-page--myworks">
+<header><div class="wrap bar"><a class="brand" href="index.html"><span class="mark">FHL</span><span>FiveHourLabs</span></a><div class="spacer"></div><nav class="nav"><a href="index.html#products"><span class="lang-zh">产品</span><span class="lang-en">Products</span></a><a href="index.html#principles"><span class="lang-zh">原则</span><span class="lang-en">Principles</span></a></nav><div class="language"><button data-set-lang="zh-CN" aria-pressed="false">中</button><button data-set-lang="en" aria-pressed="true">EN</button></div><a class="button primary" href="/workspace/"><span class="lang-zh">打开 MyWorks Web</span><span class="lang-en">Open MyWorks Web</span></a></div></header>
+<main>
+  <section class="wrap invitation">
+    <div class="pitch">
+      <div class="product-name"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ffa554"/></svg>MyWorks</div>
+      <h1><span class="lang-zh">写周报，<br><em>不用翻聊天。</em></span><span class="lang-en">Your week,<br><em>without the scroll.</em></span></h1>
+      <a class="button primary launch" href="https://github.com/FiveHourLabs/myworks-skill#通过-git-安装"><span class="lang-zh">免费安装 MyWorks Skill</span><span class="lang-en">Install MyWorks Skill for free</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+      <p>Codex &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; <span class="lang-zh">本地笔记</span><span class="lang-en">Local notes</span></p><p><a href="/workspace/" class="text-link"><span class="lang-zh">进入本机 Web 工作台 →</span><span class="lang-en">Open the Web workspace →</span></a></p>
+    </div>
+    <button class="screen" type="button" aria-haspopup="dialog">
+      <span class="screen-inner"><img src="assets/myworks-preview.png" alt="" fetchpriority="high"></span>
+      <span class="enlarge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span class="sr"><span class="lang-zh">放大 MyWorks 周回顾截图</span><span class="lang-en">Enlarge the MyWorks weekly review</span></span></span>
+    </button>
+  </section>
+  <dialog class="image-view">
+    <form method="dialog"><button autofocus><span class="lang-zh">关闭</span><span class="lang-en">Close</span> ×</button></form>
+    <img src="assets/myworks-preview.png" alt="MyWorks">
+  </dialog>
+  <section class="wrap" id="try">
+    <div class="sample report">
+      <div class="sample-text">
+        <h2><span class="lang-zh">这周，哪件事值得写？</span><span class="lang-en">What made a difference this week?</span></h2>
+        <div class="topics">
+          <button type="button" aria-pressed="true"><span class="lang-zh">简化报名</span><span class="lang-en">Sign-up</span></button>
+          <button type="button" aria-pressed="false"><span class="lang-zh">改写提纲</span><span class="lang-en">Discussion</span></button>
+          <button type="button" aria-pressed="false"><span class="lang-zh">核对名册</span><span class="lang-en">Roster</span></button>
+        </div>
+        <p class="quote" aria-live="polite"></p>
+      </div>
+      <div class="sheet">
+        <label for="draft"><span class="lang-zh">我的周报</span><span class="lang-en">My weekly update</span></label>
+        <textarea id="draft" rows="4" spellcheck="false"></textarea>
+        <div class="practice-actions">
+          <button type="button" id="copy" class="solid"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-1-1H5Q3 3 3 5v10q0 1 2 1"/></svg><span class="lang-zh">复制周报</span><span class="lang-en">Copy update</span></button>
+          <span id="copied" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>MyWorks · FiveHourLabs</span><span><a href="https://github.com/FiveHourLabs/myworks-skill">GitHub</a> · <a href="index.html"><span class="lang-zh">品牌首页</span><span class="lang-en">Brand home</span></a></span></div></footer>
+<script src="site.js"></script>
+<script src="product.js"></script>
+</body>
+</html>

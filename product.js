@@ -1,0 +1,108 @@
+(() => {
+  const body = document.body;
+  const isMyWorks = body.classList.contains('product-page--myworks');
+  const isDaytalk = body.classList.contains('product-page--daytalk');
+  const lang = () => body.dataset.lang === 'en' ? 'en' : 'zh';
+  const text = (zh, en) => lang() === 'en' ? en : zh;
+  const openers = [...document.querySelectorAll('.screen')];
+  const dialog = document.querySelector('.image-view');
+  openers.forEach((button) => button.addEventListener('click', () => {
+    if (dialog?.showModal) dialog.showModal();
+    else dialog?.setAttribute('open', '');
+  }));
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  if (isMyWorks) {
+    const topics = [
+      { zh: '简化报名', en: 'Sign-up', quoteZh: '用户卡在验证码，我决定先去掉注册步骤。', quoteEn: 'Users got stuck at verification, so I decided to remove registration first.', draftZh: '为了让第一次来读书会的老人也能报名，我保留了免注册入口。三位志愿者均独立完成报名，第二轮走查已记录。', draftEn: 'I kept registration-free sign-up so first-time attendees could join. Three volunteers completed it independently in the second walkthrough.' },
+      { zh: '改写提纲', en: 'Discussion', quoteZh: '把八道讨论题缩成三道，让参与者先讲自己的经历。', quoteEn: 'I cut eight discussion questions to three so people could start with their own stories.', draftZh: '我把书摘移到附录，让参与者先讲一个亲身经历。新版主持提纲已经完成，现场反馈待收齐。', draftEn: 'I moved the excerpts to an appendix so people can start with a personal story. The new host guide is ready, and live feedback is open.' },
+      { zh: '核对名册', en: 'Roster', quoteZh: '按姓名合并会误删同名的人，改用报名编号。', quoteEn: 'Merging by name can delete people with the same name, so I switched to sign-up IDs.', draftZh: '我用两条同名样例复现问题，并要求去重前保留不同报名编号。旧规则测试未通过。', draftEn: 'I reproduced the issue with two people sharing a name and required distinct sign-up IDs. The old rule failed the test.' }
+    ];
+    const buttons = [...document.querySelectorAll('.topics button')];
+    const quote = document.querySelector('.quote');
+    const draft = document.querySelector('#draft');
+    const renderTopic = (index) => {
+      const item = topics[index];
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      quote.textContent = '“' + text(item.quoteZh, item.quoteEn) + '”';
+      draft.value = text(item.draftZh, item.draftEn);
+      draft.dataset.topic = String(index);
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => renderTopic(index)));
+    renderTopic(0);
+    document.querySelector('#copy')?.addEventListener('click', async () => {
+      const value = draft.value;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_) {
+        draft.select();
+        document.execCommand('copy');
+        draft.setSelectionRange(0, 0);
+      }
+      const copied = document.querySelector('#copied');
+      if (copied) {
+        copied.textContent = text('已复制', 'Copied');
+        window.setTimeout(() => { copied.textContent = ''; }, 2200);
+      }
+    });
+    const syncDraft = () => {
+      const index = Number(draft.dataset.topic || 0);
+      const item = topics[index];
+      quote.textContent = '“' + text(item.quoteZh, item.quoteEn) + '”';
+      draft.value = text(item.draftZh, item.draftEn);
+    };
+    new MutationObserver(syncDraft).observe(body, { attributes: true, attributeFilter: ['data-lang'] });
+  }
+
+  if (isDaytalk) {
+    const challenges = [
+      { promptZh: '我今晚只有一个小时。想玩什么游戏？', promptEn: 'I have only one hour tonight. What game should I play?', options: [['I have only got an hour tonight.', '自然、口语', 'Natural in conversation'], ['I only possess one hour tonight.', '语法正确但很生硬', 'Grammatically correct, but stiff'], ['I have one clock tonight.', '不表达时间长度', 'Does not express a length of time']], answer: 0, feedbackZh: 'only got an hour = 今晚只有一小时，很自然的口语表达。', feedbackEn: '“Only got an hour” is a natural way to say you have one hour.' },
+      { promptZh: '我想和朋友一起玩。', promptEn: 'I like playing games with my friends.', options: [['I like playing games with my friends.', '表达习惯和兴趣', 'A natural way to describe a habit'], ['I like play games with my friends.', 'like 后面要用 playing', 'Use playing after like'], ['I am like games with friends.', '缺少正确的动词结构', 'The verb structure is incomplete']], answer: 0, feedbackZh: 'like doing something = 喜欢做某事，把它留到下次再用。', feedbackEn: '“Like doing something” describes an activity you enjoy.' },
+      { promptZh: '我决定继续做这个产品。', promptEn: 'I decided to keep building this product.', options: [['I decided to go ahead with it.', '自然、明确', 'Natural and clear'], ['I decided to go forward it.', '少了正确的介词', 'The preposition is missing'], ['I decide continue this product.', '时态和结构需要调整', 'The tense and structure need work']], answer: 0, feedbackZh: 'go ahead with something = 继续做已经决定的事。', feedbackEn: '“Go ahead with something” means to continue with a decision.' }
+    ];
+    let index = 0;
+    let saved = 0;
+    const prompt = document.querySelector('#prompt');
+    const challenge = document.querySelector('#challenge');
+    const choices = document.querySelector('#choices');
+    const feedback = document.querySelector('#feedback');
+    const actions = document.querySelector('.exercise .practice-actions');
+    const next = document.querySelector('#next');
+    const save = document.querySelector('#save');
+    const review = document.querySelector('#review');
+    const count = document.querySelector('#count');
+    const updateSaveLabel = () => {
+      const label = save?.querySelector('span');
+      if (label) label.textContent = text('加入复习', 'Save for review');
+    };
+    const render = () => {
+      const item = challenges[index];
+      prompt.textContent = lang() === 'en' ? item.promptEn : item.promptZh;
+      challenge.textContent = text('请选择一个更自然的说法', 'Choose the more natural version');
+      feedback.textContent = '';
+      actions.hidden = true;
+      choices.replaceChildren(...item.options.map(([value, hint, hintEn], choiceIndex) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.innerHTML = '<strong>' + value + '</strong><span>' + (lang() === 'en' ? hintEn : hint) + '</span>';
+        button.addEventListener('click', () => {
+          [...choices.children].forEach((child) => { child.disabled = true; });
+          button.classList.add(choiceIndex === item.answer ? 'correct' : 'incorrect');
+          if (choiceIndex !== item.answer) choices.children[item.answer].classList.add('correct');
+          feedback.textContent = choiceIndex === item.answer ? text(item.feedbackZh, item.feedbackEn) : text('先看绿色答案，再试着把它说一遍。', 'Try the green answer once, then say it out loud.');
+          actions.hidden = false;
+        });
+        return button;
+      }));
+    };
+    next?.addEventListener('click', () => { index = (index + 1) % challenges.length; render(); });
+    save?.addEventListener('click', () => { saved += 1; count.textContent = ' · ' + saved; feedback.textContent = text('已加入复习，下一次换个场景再说。', 'Saved for review. Use it in a new scene next time.'); });
+    review?.addEventListener('click', () => { saved += 1; count.textContent = ' · ' + saved; review.setAttribute('aria-pressed', 'true'); feedback.textContent = text('已加入复习。', 'Saved for review.'); });
+    render();
+    updateSaveLabel();
+    new MutationObserver(() => { render(); updateSaveLabel(); }).observe(body, { attributes: true, attributeFilter: ['data-lang'] });
+  }
+})();
+
