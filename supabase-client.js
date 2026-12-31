@@ -87,11 +87,32 @@
     if (typeof window.snapshot !== 'function') throw new Error('当前工作区尚未准备好，请刷新页面后重试。');
     return window.snapshot();
   }
+  function isDemoWorkspace() {
+    return document.querySelector('#scope')?.textContent.includes('虚构示例');
+  }
+  function hasWorkspaceData(workspace) {
+    const reminder = workspace?.reminder;
+    const preference = reminder?.preference;
+    const hasCustomReminder = Boolean(
+      (Array.isArray(reminder?.events) && reminder.events.length) ||
+      (preference && (
+        preference.frequency !== 'weekly' || preference.candidateThreshold !== 3 ||
+        preference.quietStart !== '22:00' || preference.quietEnd !== '08:00' ||
+        preference.paused === true || preference.lastShown > 0 || preference.snoozedUntil > 0
+      ))
+    );
+    return Boolean(workspace && [
+      workspace.notes, workspace.works, workspace.preferences,
+      workspace.publications, workspace.feedbackThreads
+    ].some(value => Array.isArray(value) && value.length) || hasCustomReminder);
+  }
   async function pushSnapshot() {
     if (!session?.user?.id) return setStatus('请先登录。', true);
+    if (isDemoWorkspace()) return setStatus('虚构示例不会上传。请先返回我的工作区，再导入自己的记录。', true);
     setStatus('正在上传当前工作区…');
     try {
       const workspace = localSnapshot();
+      if (!hasWorkspaceData(workspace)) return setStatus('当前工作区没有可同步的内容。请先导入记录或从云端恢复。', true);
       await request('/rest/v1/myworks_workspaces?on_conflict=user_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
