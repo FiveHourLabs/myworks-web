@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zOfjIRtmXqJSD+7rdQ6CWwkP+XZoWvx7ianrXUQ2Log='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://ongkvmyopdlertxkcqbe.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-USMM2m4cEw1iJ8nj/DzUM0ClkMxvTHWrv8nobkPCEj8='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://ongkvmyopdlertxkcqbe.supabase.co">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b6652'/%3E%3Cpath d='M6 28l7-17 7 17 6-14 7 14' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='26' cy='13' r='4' fill='%23ffb054'/%3E%3C/svg%3E">
 <title>MyWorks · 我的工作回顾</title>
@@ -401,11 +401,11 @@ footer{margin-top:28px}
 </head><body>
 <header><div class="wrap top">
   <strong class="logo"><svg width="34" height="32" viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="#0b6652" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ed9b42"/></svg>MyWorks</strong>
-<nav aria-label="主导航"><button data-page="week">一周回顾</button><button data-page="inbox">待整理</button><button data-page="reuse">复用库</button><button data-page="preferences">积累偏好</button><button data-page="studio">作品打磨</button><button data-page="gallery">公开作品</button><button data-page="feedback">作品反馈</button><button data-page="guide">安装与使用</button></nav>
+<nav aria-label="主导航"><button data-page="inbox">待整理</button><button data-page="reuse">复用库</button><button data-page="studio">作品打磨</button><button data-page="gallery">公开作品</button><button data-page="week">一周回顾</button><button data-page="preferences">积累偏好</button><button data-page="feedback">作品反馈</button><button data-page="guide">安装与使用</button></nav>
   <div class="buttons">
    <button id="cloudAccount" class="secondary">云端登录</button>
    <button id="manage"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 5c0-4 14-4 14 0s-14 4-14 0v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>本地数据</button>
-   <button class="secondary" id="import">上传材料</button>
+   <button class="secondary" id="import">导入旧记录</button>
    <button class="secondary" id="refresh" hidden>刷新记录</button>
   </div>
 </div></header>
@@ -423,7 +423,7 @@ footer{margin-top:28px}
    <h1 id="headline">这一周，你做了哪些决定？</h1>
    <p id="lead">把散落在 AI 对话里的选择和结果放到一条时间线上。写周报时，找到自己做过的判断和能核对的依据。</p>
    <div class="buttons">
-    <button id="choose" class="primary" hidden>上传材料开始</button>
+    <button id="choose" class="primary" hidden>导入已有记录</button>
     <button id="connect" class="secondary" hidden><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V4a1 1 0 011-1h5l2 2h7a1 1 0 011 1v2M2 16h14l3-8H5z"/></svg><span id="connectLabel">本机高级模式</span></button>
     <button id="checkAgain" class="primary" hidden>查找新记录</button>
     <span id="exampleSlot"></span>
@@ -460,7 +460,7 @@ footer{margin-top:28px}
   </svg>
  </div>
  <section class="first">
-  <div><h2>上传材料，开始整理</h2><p>先把 MyWorks 记录放进来，再选择一种作品格式继续。</p>
+  <div><h2>从 Agent 记录开始</h2><p>先在对话里说“记录到 MW”。安装 Skill 后，资料会留在本机收件箱，再从这里整理。</p>
   <button id="setup" class="link">还没安装 Skill？查看安装方法 →</button></div>
   <div class="command">
    <div class="row"><div id="clients" role="group" aria-label="选择 AI 工具"><button aria-pressed="true">Codex</button><button aria-pressed="false">Claude Code</button></div>
@@ -2247,16 +2247,15 @@ function renderWorkspace(){
   $('range').replaceChildren()
  }else $('draft').disabled=false
  if(!empty)return
- $('period').textContent='第一步　上传你的材料'
- $('headline').textContent=bound?(access?'本机目录已连接':'重新允许读取本机目录'):'把材料变成能留下来的作品'
- $('lead').textContent=bound?(access?'这是本机兼容模式。上传模式更适合跨设备和多人使用。':'浏览器需要再次确认读取权限。也可以断开后改用上传模式。'):'上传 MyWorks Markdown 或来源包，先看积累，再选择项目案例、方法卡或产品故事。原始材料只作为私有依据。'
+ $('period').textContent='第一步　让记录回到工作区'
+ $('headline').textContent=bound?(access?'本机记录已连接':'重新允许读取本机目录'):'把对话里的好东西留下来'
+ $('lead').textContent=bound?(access?'这是本机兼容模式。刷新后查看 Agent 已记录的 Idea、判断和方法。':'浏览器需要再次确认读取权限。也可以断开后改用导入旧记录。'):'在 Agent 对话里说“记录到 MW”，把 Idea、判断、方法和有效结果放进本机收件箱。没有 MCP 时，再导入 MyWorks 记录作为回退。'
  $('connect').hidden=bound?access:!canChoose
  $('connectLabel').textContent=bound?'重新授权':'本机高级模式：连接文件夹'
  $('choose').hidden=bound
  $('checkAgain').hidden=!bound||!access
- $('privacy').textContent=bound?'本机兼容模式只读所选文件夹，不上传。':
-  '上传的材料只保存在此浏览器。未来云端版本会把同一份材料模型放到你的工作区。'
- $('afterSave').textContent=bound?'本机兼容模式已连接。':('上传后选择一种作品格式，原始材料仍只用于核对。')
+ $('privacy').textContent=bound?'本机兼容模式只读所选文件夹，不上传。':'资料先保存在本机。不会自动扫描、后台收集或自动公开。'
+ $('afterSave').textContent=bound?'本机兼容模式已连接。刷新后会重新读取记录。':('导入只用于迁移或 MCP 不可用时的回退，原始材料仍只用于核对。')
 }
 function lock(state){
  busy=state
