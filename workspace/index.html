@@ -2,10 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zOfjIRtmXqJSD+7rdQ6CWwkP+XZoWvx7ianrXUQ2Log='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zOfjIRtmXqJSD+7rdQ6CWwkP+XZoWvx7ianrXUQ2Log='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://ongkvmyopdlertxkcqbe.supabase.co">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b6652'/%3E%3Cpath d='M6 28l7-17 7 17 6-14 7 14' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='26' cy='13' r='4' fill='%23ffb054'/%3E%3C/svg%3E">
 <title>MyWorks · 我的工作回顾</title>
+<script src="/supabase-config.js" defer></script>
+<script src="/supabase-client.js" defer></script>
 <style>:root{--ink:#172f31;--accent:#0b6652;--soft:#667678;--rule:#dce4e0;--paper:#fff;--wash:#edf5ef;--amber:#a26517;--red:#ac4a3a}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f3;color:var(--ink);font:15px/1.63 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
@@ -230,6 +232,14 @@ footer{margin-top:28px}
 #preferences .intro{max-width:52em;margin:4px 0 0;color:#53635f}
 .bridgeStatus{padding:15px 19px;margin-bottom:15px;color:#3c6054;line-height:1.6}
 .bridgeStatus.error{color:#8b3e32;background:#fff4ef;border-color:#e8c7bd}
+#cloudAccount{min-height:42px}
+.cloudState{font-size:12px;color:#557069;max-width:18em;overflow-wrap:anywhere}
+.cloudDialog{width:min(520px,95%)}
+.cloudDialog p{margin:9px 0 14px;color:#53635f;line-height:1.65}
+.cloudDialog label{display:block;margin:10px 0;color:#36584e;font-weight:600}
+.cloudDialog input{display:block;width:100%;margin-top:6px}
+.cloudDialog .cloudActions{margin-top:16px}
+.cloudDialog .cloudWarning{padding:10px 12px;border-left:3px solid #d89b47;background:#fff9eb;font-size:13px}
 #bridgeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .bridgeCard{padding:19px;display:flex;flex-direction:column;gap:10px}
 .bridgeCard h2{font-size:19px;overflow-wrap:anywhere}
@@ -393,6 +403,7 @@ footer{margin-top:28px}
   <strong class="logo"><svg width="34" height="32" viewBox="0 0 36 28" aria-hidden="true"><path d="m2 24 6-18 7 18 6-13m7 2 5 11" fill="none" stroke="#0b6652" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="6" r="4.2" fill="#ed9b42"/></svg>MyWorks</strong>
 <nav aria-label="主导航"><button data-page="week">一周回顾</button><button data-page="inbox">待整理</button><button data-page="reuse">复用库</button><button data-page="preferences">积累偏好</button><button data-page="studio">作品打磨</button><button data-page="gallery">公开作品</button><button data-page="feedback">作品反馈</button><button data-page="guide">安装与使用</button></nav>
   <div class="buttons">
+   <button id="cloudAccount" class="secondary">云端登录</button>
    <button id="manage"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 5c0-4 14-4 14 0s-14 4-14 0v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>本地数据</button>
    <button class="secondary" id="import">上传材料</button>
    <button class="secondary" id="refresh" hidden>刷新记录</button>
@@ -612,8 +623,23 @@ footer{margin-top:28px}
  <p>在当前对话说「暂停 MyWorks 记录」。要更新，先保留原笔记和备份，再替换技能与阅读器。试用结束，可移除本次复制的技能目录及阅读器。源笔记、导出和备份需另行管理。阅读器离线运行，Agent 使用的数据仍遵循所用客户端和模型的设置。</p>
  </div>
 </div>
-<footer class="row"><span>MyWorks Web 0.5　·　FiveHourLabs　·　材料留在本机</span><div class="buttons"><button id="suggest">提供反馈</button><button id="refer">推荐给朋友 ↗</button></div></footer>
+<footer class="row"><span>MyWorks Web 0.5　·　FiveHourLabs　·　默认保留在本机，云端同步需你主动确认</span><div class="buttons"><button id="suggest">提供反馈</button><button id="refer">推荐给朋友 ↗</button></div></footer>
 </main>
+<dialog id="cloudDialog" class="cloudDialog" aria-labelledby="cloudTitle">
+ <div class="row"><h2 id="cloudTitle">MyWorks 云端工作区</h2><button id="cloudClose" aria-label="关闭弹窗">×</button></div>
+ <div id="cloudSignedOut">
+  <p>登录后可以把当前浏览器里的工作区备份到 Supabase。登录和同步彼此分开，未点击同步前不会上传本地记录。</p>
+  <label>邮箱<input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+  <label>密码<input id="cloudPassword" type="password" autocomplete="current-password" placeholder="至少 6 位"></label>
+  <div class="buttons cloudActions"><button id="cloudLogin" class="primary">登录</button><button id="cloudRegister" class="secondary">注册账号</button></div>
+ </div>
+ <div id="cloudSignedIn" hidden>
+  <p>当前已登录 <strong id="cloudUser"></strong>。云端只保存你主动同步的工作区快照。</p>
+  <p class="cloudWarning">快照可能包含记录全文、作品草稿、反馈和偏好。确认同步前请检查范围。云端恢复会替换当前浏览器副本，建议先下载本地备份。</p>
+  <div class="buttons cloudActions"><button id="cloudPush" class="primary">上传当前工作区</button><button id="cloudPull" class="secondary">从云端恢复</button><button id="cloudLogout" class="link">退出登录</button></div>
+ </div>
+ <p id="cloudStatus" class="muted" role="status"></p>
+</dialog>
 <dialog id="dialog" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭弹窗">×</button></div><div id="body"></div></dialog>
 <script>const privateCase=null;
 'use strict'
